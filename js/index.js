@@ -4,6 +4,7 @@ function init() {
   import("./index.product-list.js");
   import("./index.product-carousel.js");
   import("./index.animated-carousel.js");
+  import("./index.chat.js");
   import("./global.footer-contacts.js");
 }
 
