@@ -1,0 +1,13 @@
+.button {
+  display: inline-block;
+  border-radius: 5px;
+  padding: 5px 15px;
+  text-align: center;
+  border: 1px solid var(--border-color);
+  background-color: var(--accent-color);
+  color: var(--text-color);
+  text-decoration: none;
+  &:hover {
+    text-decoration: underline;
+  }
+}

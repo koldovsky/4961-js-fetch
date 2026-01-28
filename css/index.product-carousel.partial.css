@@ -1,0 +1,81 @@
+.product-carousel {
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+
+    .product-carousel__button {
+        width: 100%;
+        max-width: 44px;
+        height: 44px;
+        font-size: 20px;
+        line-height: 1;
+    }
+
+    .product-carousel__slides {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        overflow: hidden;
+        flex-wrap: nowrap;
+
+        > div {
+            flex: 0 0 auto;
+            animation: carousel-slide-in 250ms ease-out both;
+        }
+
+        &[data-direction="prev"] > div {
+            animation-name: carousel-slide-in-reverse;
+        }
+
+        div {
+            img {
+                width: clamp(140px, 40vw, 200px);
+                height: auto;
+                min-height: 0;
+            }
+        }
+    }
+}
+
+@media (max-width: 599px) {
+    .product-carousel {
+        grid-template-columns: 36px 1fr 36px;
+        gap: 6px;
+        padding: 6px;
+    }
+
+    .product-carousel .product-carousel__slides {
+        gap: 6px;
+    }
+}
+
+@keyframes carousel-slide-in {
+    from {
+        opacity: 0;
+        transform: translateX(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes carousel-slide-in-reverse {
+    from {
+        opacity: 0;
+        transform: translateX(-12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .product-carousel .product-carousel__slides > div {
+        animation: none;
+    }
+}

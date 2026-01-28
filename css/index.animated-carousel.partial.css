@@ -1,0 +1,71 @@
+.translate-carousel {
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+}
+
+.translate-carousel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.translate-carousel__layout {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  gap: 10px;
+}
+
+.translate-carousel__button {
+  width: 44px;
+  height: 44px;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.translate-carousel__viewport {
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.translate-carousel__track {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: transform 350ms ease;
+  will-change: transform;
+}
+
+.translate-carousel__slide {
+  flex: 0 0 auto;
+  width: clamp(160px, 40vw, 220px);
+}
+
+.translate-carousel__slide img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (max-width: 599px) {
+  .translate-carousel {
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .translate-carousel__layout {
+    grid-template-columns: 36px 1fr 36px;
+    gap: 8px;
+  }
+
+  .translate-carousel__track {
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .translate-carousel__track {
+    transition: none;
+  }
+}
